@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amador Ingenieros SAS — Construimos el Futuro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --brand-blue: #2746F5; /* Color principal solicitado */
+      --brand-light: #526CFF; /* Variante clara para hovers */
+      --brand-dark: #1A32B8; /* Variante oscura */
+      --dark: #FFFFFF;
+      --dark2: #F9F9F9;
+      --dark3: #F0F0F0;
+      --gray: #E0E0E0;
+      --text: #333333;
+      --text-muted: #666666;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      font-size: 16px;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0;
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+      padding-left: max(0.5rem, env(safe-area-inset-left));
+      padding-right: max(0.5rem, env(safe-area-inset-right));
+      margin: 0;
+      min-height: 54px;
+      max-height: 62px;
+      background: #1b5ed1;
+      border-bottom: 1px solid #1b5ed1;
+      transition: padding 0.3s, height 0.3s;
+      overflow: hidden;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      text-decoration: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-logo-img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      border-radius: 0;
+      flex-shrink: 0;
+      display: inline-block;
+      opacity: 1;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-logo-icon {
+      display: none;
+      width: 38px; height: 38px;
+      border: 2px solid var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .nav-logo-icon span {
+      display: block;
+      width: 14px; height: 14px;
+      background: var(--brand-blue);
+      transform: rotate(0deg);
+    }
+
+    .nav-logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .nav-logo-text small {
+      display: block;
+      font-size: 0.6rem;
+      color: #FFFFFF;
+      letter-spacing: 0.25em;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--brand-blue);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--brand-blue); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: #1b5ed1;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .nav-cta:hover { background: #2746F5; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: #FFFFFF;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      background-image: url('../assets/_T1A2585a.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 4rem;
+      color: white;
+      position: relative;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 4rem 4rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--brand-blue);
+      display: none;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: #ffffff;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: #1b5ed1;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: white;
+      max-width: 440px;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.45s ease both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: #1b5ed1;
+      border: none;
+      padding: 1rem 2.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover { background: #2746F5; transform: translateY(-2px); }
+
+    .btn-outline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: #1b5ed1;
+      border: 1px solid #1b5ed1;
+      padding: 1rem 2.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+      display: inline-block;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline:hover { background: #2746F5; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(39, 70, 245, 0.15);
+      animation: fadeUp 0.8s 0.6s ease both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1b5ed1;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: white;
+      margin-top: 0.3rem;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, #1a1a1a 25%, transparent 25%) -20px 0,
+        linear-gradient(225deg, #1a1a1a 25%, transparent 25%) -20px 0,
+        linear-gradient(315deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%);
+      background-size: 40px 40px;
+      background-color: #111;
+      opacity: 0.6;
+    }
+
+    .hero-illustration {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 580px;
+      height: auto;
+      border-radius: 14px;
+      object-fit: cover;
+      animation: fadeIn 1.2s 0.4s ease both;
+    }
+
+    .hero-line {
+      position: absolute;
+      left: -1px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--brand-blue) 30%, var(--brand-blue) 70%, transparent);
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 7rem 4rem; }
+
+    #hero { padding: 7rem 0; }
+
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--brand-blue); }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title em { font-style: normal; color: #1b5ed1; }
+
+    .section-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #000000;
+      max-width: 580px;
+    }
+
+    /* ─── NOSOTROS ─── */
+    #nosotros {
+      background: var(--dark2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-big-number {
+      position: absolute;
+      top: -2rem; left: -1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 12rem;
+      font-weight: 900;
+      color: rgba(39, 70, 245, 0.06);
+      line-height: 1;
+      z-index: 0;
+      user-select: none;
+    }
+
+    .about-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(39, 70, 245, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-card {
+      background: var(--dark2);
+      padding: 2rem 1.8rem;
+      transition: background 0.3s;
+    }
+
+    .about-card:hover { background: var(--dark3); }
+
+    .about-card-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--brand-blue);
+      font-size: 1.3rem;
+    }
+
+    .about-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-card p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #000000;
+    }
+
+    /* ─── SERVICIOS ─── */
+    #servicios {
+      background: var(--dark);
+    }
+
+    .servicios-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(39, 70, 245, 0.08);
+    }
+
+    .servicio-card {
+      background: var(--dark);
+      padding: 2.8rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .servicio-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--brand-blue);
+      transition: width 0.4s;
+    }
+
+    .servicio-card:hover::before { width: 100%; }
+    .servicio-card:hover { background: var(--dark2); }
+
+    .servicio-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(39, 70, 245, 0.12);
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      line-height: 1;
+    }
+
+    .servicio-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .servicio-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 0.8rem;
+    }
+
+    .servicio-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #000000;
+    }
+
+    /* ─── PROYECTOS ─── */
+    #proyectos {
+      background: var(--dark2);
+    }
+
+    .proyectos-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .proyectos-header .section-tag { justify-content: center; }
+    .proyectos-header .section-tag::before { display: none; }
+
+    .proyectos-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: minmax(260px, auto) minmax(260px, auto);
+      gap: 1px;
+      background: rgba(39, 70, 245, 0.08);
+    }
+
+    .proyecto-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .proyecto-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(39,70,245,0.13) 0%, rgba(39,70,245,0) 45%, rgba(39,70,245,0.15) 90%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .proyecto-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .proyecto-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .proyecto-card:first-child { grid-row: 1 / 3; }
+
+    .proyecto-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .proyecto-card:hover .proyecto-bg { transform: scale(1.05); }
+
+    .proyecto-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.8rem;
+      transition: background 0.3s;
+    }
+
+    .proyecto-card:hover .proyecto-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%);
+    }
+
+    .proyecto-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .proyecto-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+    }
+
+    .proyecto-year {
+      font-size: 0.75rem;
+      color: #FFFFFF;
+      margin-top: 0.2rem;
+    }
+
+    .proj-svg { width: 100%; height: 100%; display: block; }
+
+    /* ─── MODAL de PROYECTOS ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-card {
+      background: var(--dark2);
+      border: 1px solid rgba(39, 70, 245, 0.25);
+      padding: 1rem;
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      position: relative;
+      opacity: 0;
+      transform: scale(0.95) translateY(20px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .modal-overlay.active .modal-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      color: #000000;
+      background: rgba(39, 70, 245, 0.8);
+      border: none;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.4rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .modal-title { font-size: 1.5rem; margin: 0 0 0.75rem; color: #000000; }
+    .modal-description { color: #000000; margin-bottom: 1rem; }
+    .modal-image { width: 100%; height: auto; border: 1px solid rgba(39, 70, 245, 0.3); margin-bottom: 1rem; }
+
+    /* ─── POR QUÉ NOSOTROS ─── */
+    #porque {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .porque-list { list-style: none; margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0; }
+
+    .porque-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      align-items: flex-start;
+      transition: background 0.2s;
+    }
+
+    .porque-item:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+
+    .porque-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: rgba(39, 70, 245, 0.3);
+      min-width: 2.5rem;
+      line-height: 1;
+    }
+
+    .porque-content h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 0.4rem;
+    }
+
+    .porque-content p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #000000;
+    }
+
+    .porque-visual {
+      position: relative;
+    }
+
+    .porque-big-stat {
+      background: var(--dark3);
+      border: 1px solid rgba(39, 70, 245, 0.15);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .porque-big-stat::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-blue), transparent);
+    }
+
+    .porque-big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem;
+      font-weight: 900;
+      color: #1b5ed1;
+      line-height: 1;
+    }
+
+    .porque-big-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-top: 0.5rem;
+    }
+
+    .porque-mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(39, 70, 245, 0.1);
+      margin-top: 1px;
+    }
+
+    .porque-mini {
+      background: var(--dark3);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .porque-mini .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1b5ed1;
+    }
+
+    .porque-mini .lbl {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── TESTIMONIOS ─── */
+    #testimonios {
+      background: var(--dark2);
+      text-align: center;
+      color: #000000;
+    }
+
+    .test-header { margin-bottom: 3.5rem; }
+    .test-header .section-tag { justify-content: center; color: var(--brand-blue); }
+
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .testimonio-card {
+      background: var(--dark);
+      border: 1px solid rgba(39, 70, 245, 0.08);
+      padding: 2.2rem;
+      text-align: left;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .testimonio-card:hover { border-color: rgba(39, 70, 245, 0.3); }
+
+    .testimonio-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--brand-blue);
+      line-height: 0.5;
+      margin-bottom: 1.2rem;
+      opacity: 0.5;
+    }
+
+    .testimonio-text {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: #000000;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonio-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gray);
+      border: 1px solid var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      color: var(--brand-blue);
+      font-size: 0.9rem;
+    }
+
+    .author-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: #000000;
+    }
+
+    .author-role {
+      font-size: 0.72rem;
+      color: #000000;
+    }
+
+    /* ─── CONTACTO ─── */
+    #contacto {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      color: #FFFFFF;
+    }
+
+    #contacto .contacto-right * {
+  color: var(--text);
+}
+
+    #contacto input,
+    #contacto textarea,
+    #contacto select {
+      color: #757575 !important;
+    }
+
+    .contacto-left {
+      background: #1b5ed1;
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contacto-left .section-tag { color: var(--white); }
+    .contacto-left .section-tag::before { display: none; }
+    .contacto-left .section-title { color: var(--white); }
+    .contacto-left .section-text { color: rgba(255,255,255,0.75); max-width: 100%; }
+
+    .contacto-data {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contacto-item-icon {
+      width: 36px; height: 36px;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contacto-item,
+    .contacto-item-info {
+      color: #FFFFFF;
+    }
+
+    .contacto-item-info strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .contacto-item-info span {
+      font-size: 0.92rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .contacto-right {
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(39, 70, 245, 0.3);
+      color: var(--text);
+      padding: 0.9rem 0.8rem;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      border-radius: 0;
+      -webkit-appearance: none;
+      min-height: 44px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-bottom-color: var(--brand-blue);
+      color: #000000;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 90px; padding: 0.8rem; }
+    .form-group select {
+      padding: 0.8rem 0.8rem;
+      background: #f9f9f8 !important;
+      color: #757575 !important;
+      border: 1px solid rgba(0,0,0,0.15);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+    }
+    .form-group select option {
+      background: #f9f9f8 !important;
+      color: #757575 !important;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      width: 100%;
+      background: #1b5ed1;
+      color: #ffffff !important;
+      border: none;
+      padding: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.25s;
+    }
+
+    .form-submit:hover { background: #2746F5; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid rgba(39, 70, 245, 0.1);
+      padding: 3rem 4rem 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #000000;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+
+    .footer-col h5 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: #000000;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--brand-blue); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: #000000;
+    }
+
+    .footer-bottom span { color: var(--brand-blue); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 2rem; padding-top: 7rem; margin-top: 1.5rem; }
+      #hero { padding: 5rem 2rem; }
+      #nosotros { grid-template-columns: 1fr; gap: 3rem; padding-top: 8rem; }
+      #servicios { padding-top: 8rem; }
+      #proyectos { padding-top: 8rem; }
+      #porque { grid-template-columns: 1fr; gap: 3rem; padding-top: 8rem; }
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+      .proyectos-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .proyecto-card:first-child { grid-row: auto; grid-column: auto; }
+      .testimonios-grid { grid-template-columns: 1fr 1fr; }
+      #contacto { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 1024px) and (orientation: portrait) {
+      .proyectos-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .proyecto-card { min-height: 280px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; display: flex; align-items: center; justify-content: space-between; }
+      .nav-links { display: none; }
+      .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #1b5ed1; padding: 1.5rem; gap: 1rem; z-index: 99; }
+      .nav-links.active a { display: block; padding: 0.75rem 0; }
+      .hamburger { display: flex; }
+      .nav-cta { padding: 0.7rem 1.2rem; font-size: 0.7rem; }
+      .nav-logo-text { font-size: 0.85rem; }
+      .nav-logo-img { width: 58px; height: 58px; }
+      section { padding: 3.5rem 1.2rem; }
+      #hero { padding: 5rem 1.2rem; }
+      .hero-tag { font-size: 0.7rem; margin-bottom: 1.5rem; }
+      .hero-title { font-size: clamp(1.9rem, 10vw, 2.6rem); margin-top: 2rem; }
+      .hero-subtitle { font-size: 0.98rem; line-height: 1.6; max-width: 100%; margin-bottom: 2rem; }
+      .hero-buttons { flex-direction: column; gap: 0.9rem; }
+      .btn-primary, .btn-outline { width: 100%; text-align: center; padding: 1.1rem 1.5rem; font-size: 0.85rem; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+      .stat-num { font-size: 1.8rem; }
+      .stat-label { font-size: 0.75rem; }
+      .hero-stats { gap: 1.2rem; flex-wrap: wrap; margin-top: 3rem; flex-direction: column; border-top: none; padding-top: 0; }
+      .about-big-number { font-size: 8rem; top: 0rem; left: 0rem; }
+      .servicios-grid { grid-template-columns: 1fr; }
+      .proyectos-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .proyecto-card:first-child { grid-column: auto; grid-row: auto; }
+      .proyecto-card { min-height: 220px; }
+      #porque, .testimonios-grid, #contacto { grid-template-columns: 1fr; }
+      .porque-item { padding: 1.2rem 0; gap: 1.2rem; }
+      .porque-big-num { font-size: 4.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 1.5rem; }
+      .testimonio-card { padding: 1.5rem; }
+      .about-card { padding: 1.5rem; }
+      .servicio-card { padding: 1.8rem 1.5rem; }
+      .contacto-left { padding: 2.5rem 1.2rem; }
+      .contacto-right { padding: 2rem 1.2rem; }
+      .form-title { font-size: 1.2rem; margin-bottom: 1.5rem; }
+      .form-group label { font-size: 0.7rem; margin-bottom: 0.5rem; }
+      .form-group input, .form-group textarea, .form-group select { padding: 0.9rem; font-size: 1rem; }
+      .form-submit { padding: 1rem; font-size: 0.9rem; }
+      .section-title { font-size: clamp(1.6rem, 7vw, 2.2rem); margin-bottom: 1rem; }
+      .section-text { font-size: 0.95rem; }
+      .proyecto-card { min-height: 240px; }
+    }
+
+    @media (max-width: 480px) {
+      html, body { font-size: 15px; }
+      nav { padding: 0.9rem 0.8rem; }
+      .nav-logo-icon { width: 30px; height: 30px; }
+      .nav-logo-text { font-size: 0.8rem; }
+      .hero-title { font-size: clamp(1.8rem, 12vw, 2.4rem); margin-bottom: 1.5rem; }
+      .hero-subtitle { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+      .section-title { font-size: clamp(1.5rem, 9vw, 2.1rem); }
+      .section-text, .porque-big-label, .porque-mini .lbl { font-size: 0.9rem; }
+      #contacto { grid-template-columns: 1fr; }
+      .contacto-left { padding: 2.5rem 1.2rem; }
+      .contacto-right { padding: 2rem 1.2rem; }
+      .form-submit { padding: 1rem; font-size: 0.9rem; }
+      .hero-stats > div { display: flex; gap: 0.5rem; align-items: center; }
+      .stat-num { font-size: 2rem; }
+      .stat-label { font-size: 0.8rem; line-height: 1.3; }
+      .proyectos-grid { grid-template-columns: 1fr; }
+      .proyecto-card { min-height: 200px; }
+      .proyecto-name { font-size: 0.95rem; }
+      .proyecto-tag { font-size: 0.6rem; }
+      .proyecto-year { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="../assets/Logo_aisas2.png" alt="Logotipo Amador Ingenieros" class="nav-logo-img" />
+    <div class="nav-logo-text">
+      Amador Ingenieros
+      <small>SAS — Colombia</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Cotizar Proyecto</button>
+</nav>
+
+<section id="hero">
+    <h1 class="hero-title">
+      Construimos el<br/><em>Futuro</em> de<br/>Colombia.
+    </h1>
+    <p class="hero-subtitle">
+      Más de 25 años de experiencia ejecutando proyectos de obra civil, infraestructura y arquitectura con los más altos estándares de calidad y seguridad.
+    </p>
+    <div class="hero-buttons">
+      <a href="#proyectos" class="btn-primary">Ver Proyectos</a>
+      <a href="#contacto" class="btn-outline">Contáctenos</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">+5</div>
+        <div class="stat-label">Colegios nos recomiendan</div>
+      </div>
+      <div>
+        <div class="stat-num">25</div>
+        <div class="stat-label">Años de Experiencia</div>
+      </div>
+      <div>
+        <div class="stat-num">+20</div>
+        <div class="stat-label">Años en administración delegada</div>
+      </div>
+    </div>
+</section>
+
+<section id="nosotros">
+  <div class="about-visual">
+    <div class="about-big-number">15</div>
+    <div class="about-card-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🏗️</div>
+        <h4>Misión</h4>
+        <p>Contribuir al desarrollo y progreso del país a través de soluciones integrales en ingeniería civil, ejecutando proyectos de consultoría y construcción que impulsen infraestructura segura, eficiente y sostenible. Trabajamos con alto rigor técnico y compromiso, aportando al crecimiento de comunidades y sectores clave de Colombia.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🔭</div>
+        <h4>Visión</h4>
+        <p>Ser una empresa referente en el desarrollo de infraestructura que transforme positivamente el entorno, participando activamente en la construcción del futuro del país. Buscamos consolidarnos como aliados estratégicos en proyectos que fortalezcan el desarrollo urbano, educativo y social a nivel nacional.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">⚙️</div>
+        <h4>Valores</h4>
+        <p>Responsabilidad con el país: Entendemos cada proyecto como un aporte al desarrollo de Colombia.<br>Calidad y excelencia: Aplicamos altos estándares técnicos que garanticen obras duraderas y seguras.<br>Cumplimiento: Creemos en el respeto por el tiempo y la confianza de nuestros clientes.<br>Compromiso social: Nuestras obras impactan comunidades y mejoran su calidad de vida.<br>Ética profesional: Actuamos con transparencia y respeto en cada proceso.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🏆</div>
+        <h4>Logros</h4>
+        <p>Más de dos décadas aportando al desarrollo de infraestructura en Colombia.<br>Participación en proyectos educativos que fortalecen espacios de formación para futuras generaciones.<br>Ejecución de obras en sectores estratégicos como agua, vivienda e infraestructura institucional.<br>Experiencia en proyectos que contribuyen a la seguridad estructural del país, como reforzamientos y estudios sísmicos.<br>Trabajo conjunto con entidades públicas y privadas, generando impacto real en el entorno urbano y social.</p>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-tag">Quiénes Somos</div>
+    <h2 class="section-title">Ingeniería con<br/><em>propósito</em> y precisión</h2>
+    <p class="section-text">
+      Amador Ingenieros SAS es una empresa colombiana de ingeniería civil y construcción fundada en 2001. Operamos en todo el territorio nacional con equipos altamente calificados.
+    </p>
+    <a href="#servicios" class="btn-outline" style="margin-top:2.5rem;display:inline-block;">Conocer Servicios</a>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="servicios-header">
+    <div>
+      <div class="section-tag">Lo Que Hacemos</div>
+      <h2 class="section-title">Nuestros <em>Servicios</em></h2>
+    </div>
+    <p class="section-text" style="text-align:right;max-width:340px;">
+      Soluciones integrales de ingeniería para cada etapa de su proyecto.
+    </p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <span class="servicio-num">01</span>
+      <div class="servicio-icon">🏢</div>
+      <h3>Construcción de Edificaciones</h3>
+      <p>Diseño y construcción bajo los más altos estándares técnicos y de seguridad estructural.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-num">02</span>
+      <div class="servicio-icon">🛣️</div>
+      <h3>Obras Viales e Infraestructura</h3>
+      <p>Construcción y rehabilitación de vías, puentes y túneles de gran envergadura.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-num">03</span>
+      <div class="servicio-icon">💧</div>
+      <h3>Acueductos y Alcantarillados</h3>
+      <p>Instalación y ampliación de redes de agua potable y saneamiento básico.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-num">04</span>
+      <div class="servicio-icon">⚡</div>
+      <h3>Instalaciones Eléctricas</h3>
+      <p>Redes industriales, subestaciones y automatización bajo normas RETIE.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-num">05</span>
+      <div class="servicio-icon">📐</div>
+      <h3>Consultoría e Interventoría</h3>
+      <p>Supervisión técnica y gerencia para garantizar cumplimiento de presupuestos.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-num">06</span>
+      <div class="servicio-icon">🌿</div>
+      <h3>Construcción Sostenible</h3>
+      <p>Metodologías BIM y técnicas de construcción verde para reducir impacto ambiental.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="proyectos-header">
+    <div class="section-tag">Obras</div>
+    <h2 class="section-title">Proyectos <em>Constructivos</em></h2>
+  </div>
+  <div class="proyectos-grid">
+    <div class="proyecto-card" data-title="Edificaciones Escolares" data-desc="Edificio el cual incorpora un moderno laboratorio de quimica, sistemas inteligentes y estructura sismorresistente." data-img="../assets/octavos.jpg" data-type="Edificación Escolar" data-year="Bogotá D.C. — 2024-2025">
+      <img class="proyecto-bg" src="../assets/octavos.jpg" alt="Edificación Escolar" />
+      <div class="proyecto-overlay">
+        <div class="proyecto-tag">Edificación Escolar</div>
+        <div class="proyecto-name">Edificación Escolar</div>
+        <div class="proyecto-year">Bogotá D.C. — 2024-2025</div>
+      </div>
+    </div>
+
+    <div class="proyecto-card" data-title="Puente Vehicular Río Magdalena" data-desc="Rehabilitación integral y refuerzo estructural para un puente de 1.1 km, con soluciones de drenaje y señalización modernas." data-img="https://via.placeholder.com/880x520?text=Puente+R%C3%ADo+Magdalena" data-type="Infraestructura Vial" data-year="Honda, Tolima — 2022">
+      <svg class="proj-svg proyecto-bg" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="300" height="260" fill="#0d1520"/>
+        <line x1="0" y1="200" x2="300" y2="200" stroke="#2746F5" stroke-width="8" opacity="0.6"/>
+        <text x="150" y="30" text-anchor="middle" fill="#2746F5" font-family="'Barlow Condensed'" font-size="7" letter-spacing="2" opacity="0.4">PUENTE VIAL</text>
+      </svg>
+      <div class="proyecto-overlay">
+        <div class="proyecto-tag">Infraestructura Vial</div>
+        <div class="proyecto-name">Puente Vehicular Río Magdalena</div>
+        <div class="proyecto-year">Honda, Tolima — 2022</div>
+      </div>
+    </div>
+
+    <div class="proyecto-card" data-title="Nave Logística San Miguel" data-desc="Centro logístico de 12,000 m² con certificación LEED, patios estructurados y sistemas de seguridad 24/7." data-img="https://via.placeholder.com/880x520?text=Nave+Log%C3%ADstica+San+Miguel" data-type="Arquitectura Industrial" data-year="Medellín — 2021">
+      <svg class="proj-svg proyecto-bg" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="300" height="260" fill="#100d18"/>
+        <rect x="20" y="60" width="260" height="180" fill="#1a1525" stroke="#2746F5" stroke-width="0.6" opacity="0.5"/>
+        <text x="150" y="35" text-anchor="middle" fill="#2746F5" font-family="'Barlow Condensed'" font-size="7" letter-spacing="2" opacity="0.4">EDIFICIO LOGÍSTICO</text>
+      </svg>
+      <div class="proyecto-overlay">
+        <div class="proyecto-tag">Arquitectura Industrial</div>
+        <div class="proyecto-name">Nave Logística San Miguel</div>
+        <div class="proyecto-year">Medellín — 2021</div>
+      </div>
+    </div>
+
+    <div class="proyecto-card" data-title="Acueducto Regional Norte de Boyacá" data-desc="Sistema integral de tratamiento y conducción de agua potable para 6 municipios, con redes de 45 km y reservorios reforzados." data-img="https://via.placeholder.com/880x520?text=Acueducto+Regional" data-type="Saneamiento Básico" data-year="Boyacá — 2023">
+      <svg class="proj-svg proyecto-bg" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="300" height="260" fill="#0d180d"/>
+        <circle cx="150" cy="130" r="80" fill="none" stroke="#2746F5" stroke-width="0.6" opacity="0.2"/>
+        <text x="150" y="30" text-anchor="middle" fill="#2746F5" font-family="'Barlow Condensed'" font-size="7" letter-spacing="2" opacity="0.4">ACUEDUCTO REGIONAL</text>
+      </svg>
+      <div class="proyecto-overlay">
+        <div class="proyecto-tag">Saneamiento Básico</div>
+        <div class="proyecto-name">Acueducto Regional Norte de Boyacá</div>
+        <div class="proyecto-year">Boyacá — 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="porque">
+  <div>
+    <div class="section-tag">Nuestra Diferencia</div>
+    <h2 class="section-title">¿Por qué elegir<br/><em>Amador Ingenieros?</em></h2>
+    <ul class="porque-list">
+      <li class="porque-item">
+        <span class="porque-num">01</span>
+        <div class="porque-content">
+          <h4>Equipo Certificado</h4>
+          <p>Especialistas con certificaciones nacionales e internacionales.</p>
+        </div>
+      </li>
+      <li class="porque-item">
+        <span class="porque-num">02</span>
+        <div class="porque-content">
+          <h4>Cumplimiento de Plazos</h4>
+          <p>Uso de metodologías BIM para entregas oportunas.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="porque-visual">
+    <div class="porque-big-stat">
+      <div class="porque-big-num">15+</div>
+      <div class="porque-big-label">Años Construyendo Colombia</div>
+    </div>
+    <div class="porque-mini-stats">
+      <div class="porque-mini">
+        <div class="num">150+</div>
+        <div class="lbl">Proyectos</div>
+      </div>
+      <div class="porque-mini">
+        <div class="num">0</div>
+        <div class="lbl">Accidentes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="test-header">
+    <div class="section-tag">Testimonios</div>
+    <h2 class="section-title">Lo Que Dicen<br/>Nuestros <em>Clientes</em></h2>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Calidad y cumplimiento excepcionales en nuestro edificio corporativo.</p>
+      <div class="testimonio-author">
+        <div class="author-avatar">CM</div>
+        <div>
+          <div class="author-name">Carlos Morales</div>
+          <div class="author-role">Gerente General</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding:0;">
+  <div class="contacto-left">
+    <div class="section-tag">Hablemos</div>
+    <h2 class="section-title">¿Tiene un<br/>Proyecto en Mente?</h2>
+    <div class="contacto-data">
+      <div class="contacto-item">
+        <div class="contacto-item-icon">📍</div>
+        <div class="contacto-item-info">
+          <strong>Dirección</strong>
+          <span>Cra 45 #108A-20</span>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-item-icon">📞</div>
+        <div class="contacto-item-info">
+          <strong>Teléfono de contacto</strong>
+          <span>3142768066</span>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-item-icon">✉️</div>
+        <div class="contacto-item-info">
+          <strong>Correo electrónico</strong>
+          <span>andresamadorb@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contacto-right">
+    <form id="contactForm" action="https://formspree.io/f/xnjoanrg" method="POST" target="_blank" novalidate>
+      <div class="form-title">Envíenos su Consulta</div>
+      <div class="form-group">
+        <label for="contactName">Nombre Completo</label>
+        <input id="contactName" name="name" type="text" placeholder="Juan Pérez" required />
+      </div>
+      <div class="form-group">
+        <label for="contactEmail">Correo Electrónico</label>
+        <input id="contactEmail" name="email" type="email" placeholder="juan@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="contactPhone">Número de Teléfono</label>
+        <input id="contactPhone" name="phone" type="tel" placeholder="3001234567" required />
+      </div>
+      <div class="form-group">
+        <label for="contactService">Tipo de Servicio</label>
+        <select id="contactService" name="service" required>
+          <option value="">Seleccione una opción</option>
+          <option>Construcción de Edificaciones</option>
+          <option>Obras Viales e Infraestructura</option>
+          <option>Sistemas Fotovoltaicos</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="contactMessage">Mensaje</label>
+        <textarea id="contactMessage" name="message" placeholder="Cuéntenos sobre su proyecto" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Enviar Solicitud →</button>
+    </form>
+  </div>
+</section>
+
+<div class="modal-overlay" id="proyectoModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeModal" aria-label="Cerrar">×</button>
+    <img class="modal-image" id="modalImage" src="" alt="Imagen del proyecto" />
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-meta" id="modalMeta" style="color:#000000;font-size:0.85rem;margin-bottom:0.75rem;"></div>
+    <p class="modal-description" id="modalDesc"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:0.8rem;">
+        <div style="width:32px;height:32px;border:2px solid var(--brand-blue);display:flex;align-items:center;justify-content:center;transform:rotate(45deg);">
+          <span style="display:block;width:10px;height:10px;background:var(--brand-blue);"></span>
+        </div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;color:#000000;">Amador Ingenieros SAS</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Edificaciones</a></li>
+        <li><a href="#servicios">Obras Viales</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>Amador Ingenieros SAS</span>. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // Hamburger Menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  // Cerrar menú al hacer clic en un enlace
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '0.9rem 4rem' : '1.4rem 4rem';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.servicio-card, .proyecto-card, .testimonio-card, .about-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(25px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Modal interactivo para proyecto
+  const proyectoModal = document.getElementById('proyectoModal');
+  const closeModal = document.getElementById('closeModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalMeta = document.getElementById('modalMeta');
+
+  function openProjectModal(card) {
+    modalTitle.textContent = card.dataset.title;
+    modalDesc.textContent = card.dataset.desc;
+    modalMeta.textContent = `${card.dataset.type} · ${card.dataset.year}`;
+    modalImage.src = card.dataset.img;
+    modalImage.alt = `Foto de ${card.dataset.title}`;
+    proyectoModal.classList.add('active');
+    proyectoModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeProjectModal() {
+    proyectoModal.classList.remove('active');
+    proyectoModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('.proyecto-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => openProjectModal(card));
+  });
+
+  closeModal.addEventListener('click', closeProjectModal);
+  proyectoModal.addEventListener('click', e => {
+    if (e.target === proyectoModal) closeProjectModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeProjectModal();
+  });
+
+  // Contact form funcional - abre en nueva pestaña para verificación
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    const data = {
+      name: document.getElementById('contactName').value.trim(),
+      email: document.getElementById('contactEmail').value.trim(),
+      phone: document.getElementById('contactPhone').value.trim(),
+      service: document.getElementById('contactService').value,
+      message: document.getElementById('contactMessage').value.trim(),
+    };
+
+    if (!data.name || !data.email || !data.phone || !data.service || !data.message) {
+      e.preventDefault();
+      alert('Por favor complete todos los campos antes de enviar.');
+      return;
+    }
+
+    // Validación simple de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(data.email)) {
+      e.preventDefault();
+      alert('Ingresa un correo válido.');
+      return;
+    }
+
+    // Si la validación pasa, permite el envío normal (abre en nueva pestaña)
+    // Formspree mostrará la página de confirmación en la nueva pestaña
+  });
+</script>
+
+</body>
+</html>
